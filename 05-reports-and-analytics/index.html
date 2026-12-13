@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Analytics | Digital Event Budget Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN for responsive charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar no-print">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">₹</span>
+        <span class="brand-title">Digital Event Budget Management System</span>
+      </div>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="../01-auth-and-dashboard/index.html" class="nav-link">Dashboard</a>
+        <a href="../02-event-management/index.html" class="nav-link">Events</a>
+        <a href="../03-budget-and-expenses/index.html" class="nav-link">Budget</a>
+        <a href="../04-vendor-management/index.html" class="nav-link">Vendors</a>
+        <a href="index.html" class="nav-link active" aria-current="page">Reports</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Report Container -->
+  <main class="container">
+    <!-- Page Header with Print / Download Action -->
+    <section class="page-header">
+      <div>
+        <h1 class="page-title">Reports &amp; Analytics</h1>
+        <p class="page-subtitle">
+          Budget utilisation, category-wise spending, monthly trends, and event performance overview
+        </p>
+        <p class="data-source-note" id="dataSourceNote"></p>
+      </div>
+      <div class="header-actions no-print">
+        <button type="button" class="btn-print" id="printReportBtn">
+          Print / Download Report
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Cards Row -->
+    <section class="summary-grid" aria-label="Budget Summary">
+      <article class="card summary-card">
+        <span class="summary-label">Total Budget</span>
+        <strong class="summary-value" id="totalBudgetValue">Rs 0</strong>
+        <span class="summary-meta">Allocated across all events</span>
+      </article>
+
+      <article class="card summary-card">
+        <span class="summary-label">Total Expenses</span>
+        <strong class="summary-value expense-text" id="totalExpensesValue">Rs 0</strong>
+        <span class="summary-meta">Actual recorded expenditure</span>
+      </article>
+
+      <article class="card summary-card">
+        <span class="summary-label">Remaining Budget</span>
+        <strong class="summary-value remaining-text" id="remainingBudgetValue">Rs 0</strong>
+        <span class="summary-meta">Available balance</span>
+      </article>
+
+      <article class="card summary-card utilisation-card">
+        <div class="utilisation-info">
+          <span class="summary-label">Budget Utilisation</span>
+          <strong class="summary-value" id="utilisationPercentValue">0%</strong>
+          <span class="summary-meta">Of total allocated budget</span>
+        </div>
+        <!-- Circular Progress Indicator built with pure CSS -->
+        <div
+          class="circular-progress"
+          id="utilisationProgress"
+          role="progressbar"
+          aria-valuenow="0"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label="Budget Utilisation Percentage"
+        >
+          <span class="progress-inner" id="progressInnerText">0%</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-grid" aria-label="Analytics Charts">
+      <!-- Chart 1: Budget vs Actual Bar Chart -->
+      <article class="card chart-card chart-card-wide">
+        <div class="chart-wrapper" id="budgetVsActualWrapper">
+          <canvas id="budgetVsActualChart" aria-label="Budget vs Actual Spend Bar Chart"></canvas>
+          <p class="chart-fallback" id="budgetVsActualFallback" hidden>
+            Unable to load Chart.js. Please check your internet connection to view the Budget vs Actual Spend chart.
+          </p>
+        </div>
+      </article>
+
+      <!-- Chart 2: Expense by Category Doughnut Chart -->
+      <article class="card chart-card">
+        <div class="chart-wrapper" id="categoryExpenseWrapper">
+          <canvas id="categoryExpenseChart" aria-label="Expense by Category Doughnut Chart"></canvas>
+          <p class="chart-fallback" id="categoryExpenseFallback" hidden>
+            Unable to load Chart.js. Please check your internet connection to view the Expense by Category chart.
+          </p>
+        </div>
+      </article>
+
+      <!-- Chart 3: Monthly Expense Trend Line Chart -->
+      <article class="card chart-card">
+        <div class="chart-wrapper" id="monthlyTrendWrapper">
+          <canvas id="monthlyTrendChart" aria-label="Monthly Expense Trend Line Chart"></canvas>
+          <p class="chart-fallback" id="monthlyTrendFallback" hidden>
+            Unable to load Chart.js. Please check your internet connection to view the Monthly Expense Trend chart.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Event-wise Report Table & Category-wise Insights -->
+    <section class="details-grid">
+      <!-- Event-wise Report Table -->
+      <article class="card table-card">
+        <div class="card-header">
+          <h2 class="card-title">Event-wise Budget Report</h2>
+          <span class="card-subtitle">Comparison of allocated budget vs actual expenses per event</span>
+        </div>
+        <div class="table-responsive">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Event Name</th>
+                <th>Total Budget</th>
+                <th>Total Expenses</th>
+                <th>Remaining</th>
+                <th>Utilisation %</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="eventReportBody">
+              <!-- Rows populated dynamically by script.js -->
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Category-wise Insights -->
+      <article class="card insights-card">
+        <div class="card-header">
+          <h2 class="card-title">Category-wise Insights</h2>
+          <span class="card-subtitle">Key spending metrics computed from current data</span>
+        </div>
+        <ul class="insights-list" id="insightsList">
+          <!-- Insights populated dynamically by script.js -->
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <p>Digital Event Budget Management System &mdash; Reports &amp; Analytics Module</p>
+  </footer>
+</body>
+</html>
