@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendors | Digital Event Budget Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       TOP NAVIGATION BAR
+       Links connect all 5 modules of the college project.
+       ========================================================= -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../01-auth-and-dashboard/index.html" class="brand">
+        <span class="brand-badge" aria-hidden="true">DE</span>
+        <span class="brand-title">Digital Event Budget Management System</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navMenu" aria-label="Main navigation">
+        <a href="../01-auth-and-dashboard/index.html" class="nav-link">Dashboard</a>
+        <a href="../02-event-management/index.html" class="nav-link">Events</a>
+        <a href="../03-budget-and-expenses/index.html" class="nav-link">Budget</a>
+        <a href="index.html" class="nav-link active" aria-current="page">Vendors</a>
+        <a href="../05-reports-and-analytics/index.html" class="nav-link">Reports</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main class="main-container">
+    <!-- Page Header & Summary Strip -->
+    <section class="page-header">
+      <div>
+        <p class="eyebrow">Module 04 &bull; Vendor Management</p>
+        <h1>Vendor Directory &amp; Price Comparison</h1>
+        <p class="subtitle">
+          Add event vendors, track quoted prices in &#8377;, and compare rates across categories.
+        </p>
+      </div>
+
+      <!-- Summary Strip: Total Vendors & Average Quoted Amount -->
+      <div class="summary-strip" aria-label="Vendor summary">
+        <div class="summary-card">
+          <span class="summary-label">Total Vendors</span>
+          <strong class="summary-value" id="totalVendorsCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Average Quoted Amount</span>
+          <strong class="summary-value" id="averageQuotedAmount">&#8377;0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Layout: Add Vendor Form + Vendor List -->
+    <section class="workspace-grid">
+      <!-- LEFT COLUMN: ADD VENDOR FORM -->
+      <aside class="card form-card" aria-labelledby="formHeading">
+        <div class="card-header">
+          <h2 id="formHeading">Add New Vendor</h2>
+          <p class="card-subtitle">All required fields are marked with *</p>
+        </div>
+
+        <!-- Inline status banner (replaces alert()) -->
+        <div id="formStatus" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+        <form id="vendorForm" novalidate>
+          <!-- Vendor Name -->
+          <div class="form-group">
+            <label for="vendorName">Vendor Name <span class="required">*</span></label>
+            <input
+              type="text"
+              id="vendorName"
+              name="vendorName"
+              placeholder="e.g., Annapoorna Royal Caterers"
+              required
+            />
+            <small class="error-message" id="vendorNameError"></small>
+          </div>
+
+          <!-- Service Category -->
+          <div class="form-group">
+            <label for="serviceCategory">Service Category <span class="required">*</span></label>
+            <select id="serviceCategory" name="serviceCategory" required>
+              <option value="">Select a service category</option>
+              <option value="Venue">Venue</option>
+              <option value="Catering">Catering</option>
+              <option value="Decoration">Decoration</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Photography">Photography</option>
+              <option value="Transport">Transport</option>
+              <option value="Other">Other</option>
+            </select>
+            <small class="error-message" id="serviceCategoryError"></small>
+          </div>
+
+          <!-- Contact Person -->
+          <div class="form-group">
+            <label for="contactPerson">Contact Person <span class="required">*</span></label>
+            <input
+              type="text"
+              id="contactPerson"
+              name="contactPerson"
+              placeholder="e.g., Rajesh Kulkarni"
+              required
+            />
+            <small class="error-message" id="contactPersonError"></small>
+          </div>
+
+          <!-- Phone & Email Row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vendorPhone">Phone (10 digits) <span class="required">*</span></label>
+              <input
+                type="tel"
+                id="vendorPhone"
+                name="vendorPhone"
+                placeholder="e.g., 9876543210"
+                maxlength="10"
+                inputmode="numeric"
+                required
+              />
+              <small class="error-message" id="vendorPhoneError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="vendorEmail">Email Address <span class="required">*</span></label>
+              <input
+                type="email"
+                id="vendorEmail"
+                name="vendorEmail"
+                placeholder="e.g., contact@vendor.in"
+                required
+              />
+              <small class="error-message" id="vendorEmailError"></small>
+            </div>
+          </div>
+
+          <!-- Quoted Amount & Rating Row -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="quotedAmount">Quoted Amount (&#8377;) <span class="required">*</span></label>
+              <input
+                type="number"
+                id="quotedAmount"
+                name="quotedAmount"
+                placeholder="e.g., 45000"
+                min="1"
+                step="1"
+                required
+              />
+              <small class="error-message" id="quotedAmountError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="vendorRating">Rating (1 to 5 Stars) <span class="required">*</span></label>
+              <select id="vendorRating" name="vendorRating" required>
+                <option value="">Select rating</option>
+                <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; (5 - Excellent)</option>
+                <option value="4">&#9733;&#9733;&#9733;&#9733;&#9734; (4 - Very Good)</option>
+                <option value="3">&#9733;&#9733;&#9733;&#9734;&#9734; (3 - Good)</option>
+                <option value="2">&#9733;&#9733;&#9734;&#9734;&#9734; (2 - Fair)</option>
+                <option value="1">&#9733;&#9734;&#9734;&#9734;&#9734; (1 - Basic)</option>
+              </select>
+              <small class="error-message" id="vendorRatingError"></small>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="form-group">
+            <label for="vendorNotes">Notes</label>
+            <textarea
+              id="vendorNotes"
+              name="vendorNotes"
+              rows="3"
+              placeholder="Optional: city, package inclusions, advance terms..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            + Add Vendor
+          </button>
+        </form>
+      </aside>
+
+      <!-- RIGHT COLUMN: SEARCH, FILTER, SORT & VENDOR LIST -->
+      <section class="list-section" aria-labelledby="listHeading">
+        <div class="card toolbar-card">
+          <div class="toolbar-top">
+            <h2 id="listHeading">Registered Vendors</h2>
+            <span class="result-count" id="filteredCount">Showing 0 vendors</span>
+          </div>
+
+          <!-- Search, Category Filter & Sort Controls -->
+          <div class="controls-bar">
+            <div class="control-item search-box">
+              <label for="searchVendor" class="sr-only">Search vendor by name</label>
+              <input
+                type="search"
+                id="searchVendor"
+                placeholder="Search vendors by name..."
+              />
+            </div>
+
+            <div class="control-item">
+              <label for="filterCategory" class="sr-only">Filter by category</label>
+              <select id="filterCategory">
+                <option value="All">All Categories</option>
+                <option value="Venue">Venue</option>
+                <option value="Catering">Catering</option>
+                <option value="Decoration">Decoration</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Photography">Photography</option>
+                <option value="Transport">Transport</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="sortPriceBtn"
+              class="btn btn-secondary"
+              aria-pressed="false"
+            >
+              Sort by Price: <span id="sortDirectionLabel">Default</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Vendor Cards Grid -->
+        <div id="vendorList" class="vendor-grid" aria-live="polite"></div>
+
+        <!-- Empty State (shown when no vendors match filters) -->
+        <div id="emptyVendorState" class="card empty-state" hidden>
+          <h3>No matching vendors found</h3>
+          <p>Try clearing your search or category filter, or add a new vendor using the form.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         PRICE COMPARISON SECTION
+         Helps organizers pick the most budget-friendly vendor
+         within a selected service category.
+         ========================================================= -->
+    <section class="card comparison-section" aria-labelledby="comparisonHeading">
+      <div class="comparison-header">
+        <div>
+          <h2 id="comparisonHeading">Category Price Comparison</h2>
+          <p class="card-subtitle">
+            Compare all vendors in a category sorted from lowest to highest quote.
+          </p>
+        </div>
+
+        <div class="comparison-selector">
+          <label for="compareCategorySelect">Select Category:</label>
+          <select id="compareCategorySelect">
+            <option value="Venue">Venue</option>
+            <option value="Catering">Catering</option>
+            <option value="Decoration">Decoration</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Photography">Photography</option>
+            <option value="Transport">Transport</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper" id="comparisonTableWrapper">
+        <table class="comparison-table" id="comparisonTable">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Vendor Name</th>
+              <th>Contact Person</th>
+              <th>Phone</th>
+              <th>Rating</th>
+              <th>Quoted Amount</th>
+              <th>Difference from Lowest</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="comparisonEmptyState" class="empty-comparison" hidden>
+        No vendors registered in this category yet. Add one above to compare quotes.
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       CUSTOM DELETE CONFIRMATION MODAL (No browser alert/confirm)
+       ========================================================= -->
+  <div
+    id="deleteModal"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="deleteModalTitle"
+    hidden
+  >
+    <div class="modal-card">
+      <h3 id="deleteModalTitle">Delete Vendor?</h3>
+      <p id="deleteModalText">
+        Are you sure you want to remove this vendor? This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn btn-ghost">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
