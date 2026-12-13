@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventBudget | Digital Event Budget Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       AUTHENTICATION SECTION (Login View + Register View)
+       Shown when no user session exists in localStorage.
+       ========================================================= -->
+  <section id="auth-section" class="auth-section">
+    <div class="auth-container">
+
+      <!-- Left Branding Panel -->
+      <aside class="auth-brand-panel">
+        <div class="brand-badge">
+          <!-- Simple inline SVG wallet/chart icon (works offline) -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <span>EventBudget</span>
+        </div>
+
+        <h1 class="brand-title">Digital Event Budget Management System</h1>
+        <p class="brand-subtitle">
+          Plan college events, track allocations, monitor vendor expenses, and review financial reports from one clean dashboard.
+        </p>
+
+        <ul class="brand-highlights">
+          <li>Real-time budget vs expense overview</li>
+          <li>Centralized event and vendor tracking</li>
+          <li>Instant summary cards &amp; monthly analytics</li>
+        </ul>
+
+        <!-- Demo credentials helper box for easy viva testing -->
+        <div class="demo-credentials-box">
+          <span class="demo-tag">Demo Account</span>
+          <p><strong>Email:</strong> demo@event.com</p>
+          <p><strong>Password:</strong> demo123</p>
+          <button type="button" id="fill-demo-btn" class="btn-demo-fill">
+            Auto-fill Demo Credentials
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Forms Panel -->
+      <div class="auth-form-panel">
+
+        <!-- ==================== LOGIN VIEW ==================== -->
+        <div id="login-view" class="auth-view">
+          <div class="auth-header">
+            <h2>Sign In</h2>
+            <p>Enter your credentials to access your event budget dashboard.</p>
+          </div>
+
+          <!-- Inline alert box for login errors, info, or registration success -->
+          <div id="login-message" class="form-alert hidden" role="alert"></div>
+
+          <form id="login-form" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email Address</label>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="e.g., demo@event.com"
+                autocomplete="email"
+                required
+              />
+              <small id="login-email-error" class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="password-wrapper">
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-password-btn"
+                  data-target="login-password"
+                  aria-label="Toggle password visibility"
+                >
+                  Show
+                </button>
+              </div>
+              <small id="login-password-error" class="field-error"></small>
+            </div>
+
+            <div class="form-options">
+              <a href="#" id="forgot-password-link" class="text-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Login to Dashboard
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Don&apos;t have an account?
+            <a href="#" id="show-register-link" class="text-link">Create Account</a>
+          </p>
+        </div>
+
+        <!-- ==================== REGISTER VIEW ==================== -->
+        <div id="register-view" class="auth-view hidden">
+          <div class="auth-header">
+            <h2>Create Account</h2>
+            <p>Register a new coordinator account to manage event budgets.</p>
+          </div>
+
+          <!-- Inline alert box for registration validation or status -->
+          <div id="register-message" class="form-alert hidden" role="alert"></div>
+
+          <form id="register-form" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input
+                type="text"
+                id="reg-name"
+                name="fullName"
+                placeholder="e.g., Prajwal T"
+                autocomplete="name"
+                required
+              />
+              <small id="reg-name-error" class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input
+                type="email"
+                id="reg-email"
+                name="email"
+                placeholder="e.g., prajwal@college.edu"
+                autocomplete="email"
+                required
+              />
+              <small id="reg-email-error" class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-phone">Phone Number</label>
+              <input
+                type="tel"
+                id="reg-phone"
+                name="phone"
+                placeholder="e.g., 9876543210"
+                autocomplete="tel"
+                required
+              />
+              <small id="reg-phone-error" class="field-error"></small>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-password">Password</label>
+                <input
+                  type="password"
+                  id="reg-password"
+                  name="password"
+                  placeholder="Min. 6 characters"
+                  autocomplete="new-password"
+                  required
+                />
+                <small id="reg-password-error" class="field-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-confirm-password">Confirm Password</label>
+                <input
+                  type="password"
+                  id="reg-confirm-password"
+                  name="confirmPassword"
+                  placeholder="Re-enter password"
+                  autocomplete="new-password"
+                  required
+                />
+                <small id="reg-confirm-password-error" class="field-error"></small>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Create Account
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account?
+            <a href="#" id="show-login-link" class="text-link">Back to Login</a>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DASHBOARD VIEW
+       Shown after successful login (when localStorage has "debs_user").
+       ========================================================= -->
+  <div id="dashboard-view" class="dashboard-layout hidden">
+
+    <!-- Dark overlay shown behind mobile sidebar when open -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </span>
+          <span class="logo-text">EventBudget</span>
+        </div>
+        <button type="button" id="sidebar-close-btn" class="sidebar-close-btn" aria-label="Close navigation">
+          &times;
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="../02-event-management/index.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Events</span>
+        </a>
+
+        <a href="../03-budget-and-expenses/index.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+            <path d="M18 12a2 2 0 0 0 0 4h4v-4z" />
+          </svg>
+          <span>Budget</span>
+        </a>
+
+        <a href="../04-vendor-management/index.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Vendors</span>
+        </a>
+
+        <a href="../05-reports-and-analytics/index.html" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>Reports</span>
+        </a>
+      </nav>
+
+      <!-- Logout button pinned to bottom of sidebar -->
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-logout-btn" class="sidebar-logout-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle-btn" class="menu-toggle-btn" aria-label="Open navigation">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <h1 class="page-title">Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="user-profile-pill">
+            <span id="user-avatar-initials" class="user-avatar">DU</span>
+            <span id="topbar-user-name" class="user-name">Demo User</span>
+          </div>
+          <button type="button" id="topbar-logout-btn" class="btn btn-outline-logout">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Main Body -->
+      <main class="dashboard-content">
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner card">
+          <div>
+            <h2>Welcome, <span id="welcome-user-name">Demo User</span></h2>
+            <p>
+              Digital Event Budget Management System &mdash; Track allocated budgets, monitor expenses, and keep every college event on schedule.
+            </p>
+          </div>
+          <div class="welcome-badge">
+            <span>Academic Year 2026</span>
+          </div>
+        </section>
+
+        <!-- 4 Summary Stat Cards -->
+        <section class="stats-grid" aria-label="Budget Summary Statistics">
+          <article class="stat-card card">
+            <div class="stat-icon stat-icon-navy">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Events</span>
+              <strong class="stat-value">12</strong>
+            </div>
+          </article>
+
+          <article class="stat-card card">
+            <div class="stat-icon stat-icon-teal">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Budget</span>
+              <strong class="stat-value">Rs 5,00,000</strong>
+            </div>
+          </article>
+
+          <article class="stat-card card">
+            <div class="stat-icon stat-icon-amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Total Expenses</span>
+              <strong class="stat-value">Rs 3,20,000</strong>
+            </div>
+          </article>
+
+          <article class="stat-card card">
+            <div class="stat-icon stat-icon-green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Remaining Budget</span>
+              <strong class="stat-value">Rs 1,80,000</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- Chart & Recent Events Grid -->
+        <section class="dashboard-grid">
+
+          <!-- Simple CSS Bar Chart: Budget vs Expenses (6 Months) -->
+          <article class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Budget vs Expenses</h3>
+                <p class="card-subtitle">6-Month Financial Overview (in Rs)</p>
+              </div>
+              <div class="chart-legend">
+                <span class="legend-item">
+                  <span class="legend-dot legend-budget"></span> Budget
+                </span>
+                <span class="legend-item">
+                  <span class="legend-dot legend-expense"></span> Expenses
+                </span>
+              </div>
+            </div>
+
+            <!-- Pure div/CSS Bar Chart -->
+            <div class="bar-chart-wrapper">
+              <div class="y-axis-labels">
+                <span>1,00,000</span>
+                <span>75,000</span>
+                <span>50,000</span>
+                <span>25,000</span>
+                <span>0</span>
+              </div>
+
+              <div class="bar-chart-area">
+                <!-- Month 1: Jul (Budget 70k, Expense 45k) -->
+                <div class="month-group">
+                  <div class="bars-pair">
+                    <div class="bar bar-budget" style="height: 70%;" data-value="Rs 70,000" title="Budget: Rs 70,000"></div>
+                    <div class="bar bar-expense" style="height: 45%;" data-value="Rs 45,000" title="Expenses: Rs 45,000"></div>
+                  </div>
+                  <span class="month-label">Jul</span>
+                </div>
+
+                <!-- Month 2: Aug (Budget 85k, Expense 55k) -->
+                <div class="month-group">
+                  <div class="bars-pair">
+                    <div class="bar bar-budget" style="height: 85%;" data-value="Rs 85,000" title="Budget: Rs 85,000"></div>
+                    <div class="bar bar-expense" style="height: 55%;" data-value="Rs 55,000" title="Expenses: Rs 55,000"></div>
+                  </div>
+                  <span class="month-label">Aug</span>
+                </div>
+
+                <!-- Month 3: Sep (Budget 65k, Expense 40k) -->
+                <div class="month-group">
+                  <div class="bars-pair">
+                    <div class="bar bar-budget" style="height: 65%;" data-value="Rs 65,000" title="Budget: Rs 65,000"></div>
+                    <div class="bar bar-expense" style="height: 40%;" data-value="Rs 40,000" title="Expenses: Rs 40,000"></div>
+                  </div>
+                  <span class="month-label">Sep</span>
+                </div>
+
+                <!-- Month 4: Oct (Budget 95k, Expense 68k) -->
+                <div class="month-group">
+                  <div class="bars-pair">
+                    <div class="bar bar-budget" style="height: 95%;" data-value="Rs 95,000" title="Budget: Rs 95,000"></div>
+                    <div class="bar bar-expense" style="height: 68%;" data-value="Rs 68,000" title="Expenses: Rs 68,000"></div>
+                  </div>
+                  <span class="month-label">Oct</span>
+                </div>
+
+                <!-- Month 5: Nov (Budget 100k, Expense 62k) -->
+                <div class="month-group">
+                  <div class="bars-pair">
+                    <div class="bar bar-budget" style="height: 100%;" data-value="Rs 1,00,000" title="Budget: Rs 1,00,000"></div>
+                    <div class="bar bar-expense" style="height: 62%;" data-value="Rs 62,000" title="Expenses: Rs 62,000"></div>
+                  </div>
+                  <span class="month-label">Nov</span>
+                </div>
+
+                <!-- Month 6: Dec (Budget 85k, Expense 50k) -->
+                <div class="month-group">
+                  <div class="bars-pair">
+                    <div class="bar bar-budget" style="height: 85%;" data-value="Rs 85,000" title="Budget: Rs 85,000"></div>
+                    <div class="bar bar-expense" style="height: 50%;" data-value="Rs 50,000" title="Expenses: Rs 50,000"></div>
+                  </div>
+                  <span class="month-label">Dec</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Recent Events Table -->
+          <article class="card table-card">
+            <div class="card-header">
+              <div>
+                <h3>Recent Events</h3>
+                <p class="card-subtitle">Latest college events &amp; allocated budgets</p>
+              </div>
+              <a href="../02-event-management/index.html" class="text-link">View All &rarr;</a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="events-table">
+                <thead>
+                  <tr>
+                    <th>Event Name</th>
+                    <th>Date</th>
+                    <th>Budget</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Annual Tech Fest 2026</td>
+                    <td>15 Oct 2026</td>
+                    <td>Rs 1,80,000</td>
+                    <td><span class="status-badge status-approved">Approved</span></td>
+                  </tr>
+                  <tr>
+                    <td>Cultural Night &amp; DJ</td>
+                    <td>28 Oct 2026</td>
+                    <td>Rs 1,20,000</td>
+                    <td><span class="status-badge status-progress">In Progress</span></td>
+                  </tr>
+                  <tr>
+                    <td>Inter-College Hackathon</td>
+                    <td>10 Nov 2026</td>
+                    <td>Rs 1,10,000</td>
+                    <td><span class="status-badge status-completed">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <td>Sports Meet Opening</td>
+                    <td>22 Nov 2026</td>
+                    <td>Rs 90,000</td>
+                    <td><span class="status-badge status-pending">Pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
