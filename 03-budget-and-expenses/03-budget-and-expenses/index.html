@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget &amp; Expense Tracker | Digital Event Budget Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- =====================================================================
+       TOP NAVIGATION BAR
+       Links across all 5 modules of the Digital Event Budget Management System
+       ===================================================================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="brand-badge" aria-hidden="true">₹</span>
+        <div class="brand-text">
+          <span class="project-title">Digital Event Budget Management System</span>
+          <span class="module-subtitle">Core Module &bull; Budget &amp; Expense Tracker</span>
+        </div>
+      </div>
+
+      <!-- Mobile menu toggle button (pure vanilla JS) -->
+      <button type="button" id="navToggleBtn" class="nav-toggle" aria-label="Toggle navigation menu"
+        aria-expanded="false" aria-controls="primaryNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="primaryNav" class="nav-links" aria-label="Primary navigation">
+        <a href="../01-auth-and-dashboard/index.html" class="nav-link">Dashboard</a>
+        <a href="../02-event-management/index.html" class="nav-link">Events</a>
+        <a href="index.html" class="nav-link active" aria-current="page">Budget &amp; Expenses</a>
+        <a href="../04-vendor-management/index.html" class="nav-link">Vendors</a>
+        <a href="../05-reports-and-analytics/index.html" class="nav-link">Reports</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT AREA
+       ===================================================================== -->
+  <main class="main-container">
+    <!-- Page Header & Event Selector -->
+    <section class="card event-selector-card" aria-labelledby="budget-allocation-heading">
+      <div class="section-header-row">
+        <div>
+          <h1 id="budget-allocation-heading" class="page-title">Budget Allocation &amp; Overview</h1>
+          <p class="section-desc">
+            Select an event to monitor total budget utilization, category spending, and itemized expenses.
+          </p>
+        </div>
+
+        <div class="event-picker-group">
+          <label for="eventSelect" class="field-label">Select Event</label>
+          <select id="eventSelect" class="select-input" aria-label="Select an event">
+            <!-- Populated dynamically by script.js from EVENTS config -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Budget Exceeded Warning Banner (hidden unless spent > budget) -->
+      <div id="budgetExceededBanner" class="warning-banner hidden" role="alert" aria-live="assertive">
+        <span class="warning-icon" aria-hidden="true">!</span>
+        <div class="warning-content">
+          <strong>Budget exceeded!</strong>
+          <span id="budgetExceededDetails">Total expenses have crossed the allocated budget for this event.</span>
+        </div>
+      </div>
+
+      <!-- Summary KPI Cards: Total Budget, Total Spent, Remaining Budget -->
+      <div class="summary-grid">
+        <div class="stat-box stat-total">
+          <span class="stat-label">Total Budget</span>
+          <strong id="totalBudgetValue" class="stat-value">Rs 0</strong>
+          <span id="eventMetaText" class="stat-hint">Allocated event cap</span>
+        </div>
+
+        <div class="stat-box stat-spent">
+          <span class="stat-label">Total Spent</span>
+          <strong id="totalSpentValue" class="stat-value">Rs 0</strong>
+          <span id="expenseCountHint" class="stat-hint">0 expenses recorded</span>
+        </div>
+
+        <div class="stat-box stat-remaining">
+          <span class="stat-label">Remaining Budget</span>
+          <strong id="remainingBudgetValue" class="stat-value">Rs 0</strong>
+          <span id="remainingHint" class="stat-hint">Available balance</span>
+        </div>
+      </div>
+
+      <!-- Overall Budget Progress Bar (Green <70%, Yellow 70-90%, Red >90%) -->
+      <div class="overall-progress-wrapper">
+        <div class="progress-label-row">
+          <span class="progress-title">Overall Budget Utilization</span>
+          <span id="overallPercentageText" class="progress-percentage">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+          id="overallProgressTrack">
+          <div id="overallProgressFill" class="progress-fill status-green" style="width: 0%;"></div>
+        </div>
+        <div class="progress-legend">
+          <span><i class="dot dot-green"></i> Safe (&lt; 70%)</span>
+          <span><i class="dot dot-yellow"></i> Caution (70% &ndash; 90%)</span>
+          <span><i class="dot dot-red"></i> Critical (&gt; 90%)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category-wise Budget Bars -->
+    <section class="card category-section" aria-labelledby="category-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="category-heading" class="card-title">Category-wise Budget Breakdown</h2>
+          <p class="section-desc">Allocated budget vs. actual spending across all 6 event categories.</p>
+        </div>
+      </div>
+
+      <div id="categoryBarsGrid" class="category-bars-grid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace: Add Expense Form + Expense Table -->
+    <section class="workspace-grid">
+      <!-- ADD EXPENSE FORM -->
+      <article class="card form-card" aria-labelledby="add-expense-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="add-expense-heading" class="card-title">Add New Expense</h2>
+            <p class="section-desc">Record an expense for the currently selected event.</p>
+          </div>
+        </div>
+
+        <!-- Inline status feedback banner (replaces alert()) -->
+        <div id="formFeedback" class="form-feedback hidden" role="status" aria-live="polite"></div>
+
+        <form id="expenseForm" novalidate>
+          <!-- Expense Title -->
+          <div class="form-group">
+            <label for="expenseTitle" class="field-label">
+              Expense Title <span class="required-star" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="expenseTitle" name="title" class="text-input"
+              placeholder="e.g., Main Auditorium Booking" maxlength="80" required />
+            <span id="titleError" class="error-text" role="alert"></span>
+          </div>
+
+          <!-- Category & Amount Row -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="expenseCategory" class="field-label">
+                Category <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <select id="expenseCategory" name="category" class="select-input" required>
+                <option value="Venue">Venue</option>
+                <option value="Catering">Catering</option>
+                <option value="Decoration">Decoration</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Photography">Photography</option>
+                <option value="Miscellaneous">Miscellaneous</option>
+              </select>
+              <span id="categoryError" class="error-text" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="expenseAmount" class="field-label">
+                Amount (Rs) <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <input type="number" id="expenseAmount" name="amount" class="text-input" placeholder="e.g., 15000" min="1"
+                step="0.01" required />
+              <span id="amountError" class="error-text" role="alert"></span>
+            </div>
+          </div>
+
+          <!-- Date & Payment Mode Row -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="expenseDate" class="field-label">
+                Date <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <input type="date" id="expenseDate" name="date" class="text-input" required />
+              <span id="dateError" class="error-text" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="expensePaymentMode" class="field-label">
+                Payment Mode <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <select id="expensePaymentMode" name="paymentMode" class="select-input" required>
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+              </select>
+              <span id="paymentModeError" class="error-text" role="alert"></span>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="form-group">
+            <label for="expenseNotes" class="field-label">Notes (Optional)</label>
+            <textarea id="expenseNotes" name="notes" class="textarea-input" rows="3" maxlength="200"
+              placeholder="e.g., Advance paid to vendor, receipt #104"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              + Add Expense
+            </button>
+            <button type="reset" id="resetFormBtn" class="btn btn-secondary">
+              Clear
+            </button>
+          </div>
+        </form>
+      </article>
+
+      <!-- EXPENSE TABLE & CATEGORY FILTER -->
+      <article class="card table-card" aria-labelledby="expense-table-heading">
+        <div class="table-header-row">
+          <div>
+            <h2 id="expense-table-heading" class="card-title">Expense Ledger</h2>
+            <p id="tableSubtitle" class="section-desc">Showing all recorded expenses for the selected event.</p>
+          </div>
+
+          <!-- Category Filter Dropdown -->
+          <div class="filter-group">
+            <label for="categoryFilter" class="field-label">Filter by Category</label>
+            <select id="categoryFilter" class="select-input">
+              <option value="All">All Categories</option>
+              <option value="Venue">Venue</option>
+              <option value="Catering">Catering</option>
+              <option value="Decoration">Decoration</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Photography">Photography</option>
+              <option value="Miscellaneous">Miscellaneous</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Table Container -->
+        <div class="table-responsive">
+          <table class="expense-table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Category</th>
+                <th scope="col">Date</th>
+                <th scope="col">Payment Mode</th>
+                <th scope="col" class="text-right">Amount</th>
+                <th scope="col" class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody">
+              <!-- Expense rows rendered dynamically by script.js -->
+            </tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td colspan="4" class="total-label" id="tableTotalLabel">Total Expenses</td>
+                <td class="text-right total-amount" id="tableTotalAmount">Rs 0</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Empty state message shown when filter/event has 0 rows -->
+        <div id="emptyTableState" class="empty-state hidden">
+          <p>No expenses found for the selected filter. Add a new expense using the form.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Digital Event Budget Management System &bull; Budget &amp; Expense Tracker Module</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
